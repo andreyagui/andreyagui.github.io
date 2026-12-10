@@ -29,9 +29,8 @@ test('no content string is empty', () => {
   }
 });
 
-test('content never exposes phone number or salary', () => {
+test('content never exposes salary', () => {
   const text = JSON.stringify(CONTENT).toLowerCase();
-  expect(text).not.toContain('7106');
   expect(text).not.toContain('salari');
 });
 

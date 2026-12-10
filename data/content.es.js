@@ -172,6 +172,8 @@ export const ES = {
     email: PROFILE.email,
     linkedin: PROFILE.linkedin,
     linkedinText: PROFILE.linkedinText,
+    whatsapp: PROFILE.whatsapp,
+    whatsappText: PROFILE.whatsappText,
     github: PROFILE.github,
     githubText: PROFILE.githubText,
     website: PROFILE.website,

@@ -15,7 +15,7 @@ function header({ hero, contact }) {
     el('div', {}, [
       el('h1', { class: 'cv-name', text: hero.name }),
       el('p', { class: 'cv-role', text: `${hero.role} · ${hero.stack}` }),
-      el('p', { class: 'cv-contact', text: [contact.email, contact.linkedinText, contact.githubText, contact.website].join('  ·  ') }),
+      el('p', { class: 'cv-contact', text: [contact.email, `WhatsApp ${contact.whatsappText}`, contact.linkedinText, contact.githubText, contact.website].join('  ·  ') }),
       el('p', { class: 'cv-contact', text: hero.location }),
     ]),
   ]);

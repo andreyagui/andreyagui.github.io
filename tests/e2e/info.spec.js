@@ -13,14 +13,13 @@ test('education shows the degree, the ML program and two languages', async ({ pa
   await expect(education.locator('.lang-item')).toHaveCount(2);
 });
 
-test('contact exposes email, LinkedIn and GitHub but never a phone number', async ({ page }) => {
+test('contact exposes email, LinkedIn and WhatsApp and GitHub', async ({ page }) => {
   await page.goto('/');
   const contact = page.locator('#contact');
   await expect(contact.locator('a[href="mailto:aguirreandrey@gmail.com"]')).toBeVisible();
-  await expect(contact.locator('a[href="https://www.linkedin.com/in/andrey-aguirre-970a30134"]')).toBeVisible();
+  await expect(contact.locator('a[href="https://www.linkedin.com/in/andreyaguirre"]')).toBeVisible();
   await expect(contact.locator('a[href="https://github.com/andreyagui"]')).toBeVisible();
-  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
-  await expect(page.locator('main')).not.toContainText('7106');
+  await expect(contact.locator('a[href="https://wa.me/50671068850"]')).toBeVisible();
 });
 
 test('footer shows the current year', async ({ page }) => {

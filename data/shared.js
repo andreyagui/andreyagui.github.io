@@ -1,8 +1,10 @@
 export const PROFILE = {
   name: 'Andrey Aguirre Obregón',
   email: 'aguirreandrey@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/andrey-aguirre-970a30134',
-  linkedinText: 'linkedin.com/in/andrey-aguirre-970a30134',
+  linkedin: 'https://www.linkedin.com/in/andreyaguirre',
+  linkedinText: 'linkedin.com/in/andreyaguirre',
+  whatsapp: 'https://wa.me/50671068850',
+  whatsappText: '+506 7106 8850',
   github: 'https://github.com/andreyagui',
   githubText: 'github.com/andreyagui',
   website: 'andreyagui.github.io',

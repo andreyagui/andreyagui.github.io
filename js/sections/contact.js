@@ -12,6 +12,7 @@ export function renderContact(container, contact) {
     sectionHeader({ id: 'contact', index: 6, title: contact.title, subtitle: contact.text }),
     el('ul', { class: 'contact-links', role: 'list', 'data-reveal-group': true }, [
       contactLink({ href: `mailto:${contact.email}`, icon: 'mail', label: contact.email }),
+      contactLink({ href: contact.whatsapp, icon: 'whatsapp', label: `WhatsApp ${contact.whatsappText}`, external: true }),
       contactLink({ href: contact.linkedin, icon: 'linkedin', label: contact.linkedinText, external: true }),
       contactLink({ href: contact.github, icon: 'github', label: contact.githubText, external: true }),
     ]),

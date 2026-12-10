@@ -9,12 +9,12 @@ for (const lang of ['es', 'en']) {
   });
 }
 
-test('print CV page renders every section and no phone number', async ({ page }) => {
+test('print CV page renders every section and the WhatsApp number', async ({ page }) => {
   await page.goto('/cv.html?lang=en');
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await expect(page.locator('.cv-section')).toHaveCount(5);
   await expect(page.locator('.cv-name')).toHaveText('Andrey Aguirre Obregón');
-  await expect(page.locator('#cv')).not.toContainText('7106');
+  await expect(page.locator('#cv')).toContainText('+506 7106 8850');
 });
 
 test('print CV lists real skill names, not stringified objects', async ({ page }) => {
