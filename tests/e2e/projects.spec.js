@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
-test('shows six featured projects and five others', async ({ page }) => {
+test('shows six featured projects and three others', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#projects .project-card')).toHaveCount(6);
-  await expect(page.locator('#projects .other-card')).toHaveCount(5);
+  await expect(page.locator('#projects .other-card')).toHaveCount(3);
 });
 
 test('only live projects link out, in a new tab without opener', async ({ page }) => {
