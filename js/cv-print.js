@@ -31,8 +31,12 @@ function jobs(items) {
   ]));
 }
 
+// Proyectos que salen en el portafolio pero no en el CV (Andrey, 11-dic-2026).
+export const CV_HIDDEN_PROJECTS = ['trading', 'sparrow'];
+
 function projectList({ featured, other }) {
-  return [el('ul', { class: 'cv-projects' }, [...featured, ...other].map((project) => el('li', {}, [
+  const projects = [...featured, ...other].filter((project) => !CV_HIDDEN_PROJECTS.includes(project.id));
+  return [el('ul', { class: 'cv-projects' }, projects.map((project) => el('li', {}, [
     el('strong', { text: project.name }),
     ` — ${project.description}`,
     project.url ? ` (${project.url.replace('https://www.', '')})` : null,

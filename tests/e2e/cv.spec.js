@@ -35,3 +35,14 @@ test('both download buttons point at the PDF for the current language', async ({
     await expect(link).toHaveAttribute('download', '');
   }
 });
+
+for (const lang of ['es', 'en']) {
+  test(`print CV (${lang}) leaves out the trading bot and the anime store`, async ({ page }) => {
+    await page.goto(`/cv.html?lang=${lang}`);
+    await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+    const projects = page.locator('.cv-projects');
+    await expect(projects.locator('li')).toHaveCount(9);
+    await expect(projects).not.toContainText(/trading algor|algorithmic trading|Sparrow|anime/i);
+    await expect(projects).toContainText('Rentify');
+  });
+}
